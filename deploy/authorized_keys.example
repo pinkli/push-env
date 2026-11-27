@@ -1,0 +1,8 @@
+# /home/push-env/.ssh/authorized_keys
+#
+# forced command 是整套安全模型的前提：该密钥只能执行写入程序，拿不到 shell。
+# `restrict` 关闭端口转发、agent 转发、pty、X11 等；`no-pty` 显式冗余。
+#
+# 每个开发者一把 key，全部映射到专用账号 push-env。
+command="/usr/local/bin/push-env-server --stdio",restrict,no-pty ssh-ed25519 AAAA... alice@laptop
+command="/usr/local/bin/push-env-server --stdio",restrict,no-pty ssh-ed25519 AAAA... bob@laptop

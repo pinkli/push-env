@@ -1,0 +1,19 @@
+[package]
+name = "push-env-core"
+description = "push-env 共享核心：envfile 解析与渲染"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+argon2 = "0.5.3"
+base64 = "0.23.1"
+ed25519-dalek = { version = "2.1.1", features = ["zeroize"] }
+getrandom = "0.3.4"
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+zeroize = "1.8.2"

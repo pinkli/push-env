@@ -1,0 +1,24 @@
+# /etc/push-env/server.toml
+# 属主 root:push-env，权限 0640。文件里没有任何秘密。
+
+data_dir = "/var/lib/push-env"
+
+# 每个开发者一条。由 `push-env key new <id>` 生成后粘贴到这里。
+# 只有 salt + Argon2 参数 + Ed25519 公钥，泄漏也无法冒充。
+[[keys]]
+id = "alice"
+salt = "REPLACE_ME_BASE64_16_BYTES"
+m = 33554432        # Argon2 内存开销，字节（32 MiB）
+t = 3
+p = 1
+pubkey = "ed25519:REPLACE_ME_BASE64_32_BYTES"
+
+# CLI 只能引用 id，永远不发送路径。
+[[targets]]
+id = "app-staging"
+path = "/srv/app-staging/.env"
+format = "dotenv"              # dotenv | systemd | shell
+mode = "0640"                  # 八进制；配合目录 setgid 继承组
+allowed_keys = ["*"]           # 或显式白名单
+allow_read = false             # get 读回明文默认关闭
+keep_versions = 20

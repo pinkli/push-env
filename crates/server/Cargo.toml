@@ -1,0 +1,29 @@
+[package]
+name = "push-env-server"
+description = "服务器侧写入程序（被 SSH forced command 调用）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "push_env_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "push-env-server"
+path = "src/main.rs"
+
+[dependencies]
+push-env-core.workspace = true
+clap.workspace = true
+getrandom = "0.3"
+rustix.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+os_pipe = "1"
+tempfile = "3"
