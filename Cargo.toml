@@ -6,7 +6,7 @@ members = ["crates/core", "crates/cli", "crates/server"]
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
-license = "MIT"
+license = "Apache-2.0"
 
 [workspace.dependencies]
 push-env-core = { path = "crates/core" }
