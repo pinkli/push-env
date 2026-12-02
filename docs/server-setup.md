@@ -1,5 +1,7 @@
 # 服务器部署与真实 sshd 验证
 
+[English](./server-setup.en.md) | 中文
+
 前置：Linux 目标机，OpenSSH ≥ 7.2（支持 `authorized_keys` 的 `restrict` 选项）。
 以下命令以 root 执行。
 

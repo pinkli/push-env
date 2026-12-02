@@ -1,5 +1,7 @@
 # push-env
 
+[English](./README.en.md) | 中文
+
 把密钥从「开发机的本地文件 / git / CI 变量」搬到服务器上的 env 文件里。
 
 - `push-env`：开发者侧 CLI。通过 **SSH** 调用服务器上的写入程序，口令每条命令手动输入。
